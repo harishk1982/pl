@@ -17,7 +17,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test dropdown.spec.js --project=chromium 
+      run: npx playwright test table.spec.js --project=chromium 
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
