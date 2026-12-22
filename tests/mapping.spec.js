@@ -1,16 +1,12 @@
-const {test, expect} = require('@playwright/test');                           
+const { test } = require('@playwright/test');
 
-test('mapping', async({page})=>{
+test('mapping', async () => {
+  const list = new Map();
 
-const list=new Map()
+  list.set("name", "Rohit");
+  list.set("email", "rohit@example.com");
 
-list.set("name","Rohit");
-list.set("email","rohit@example.com");
-for(const [key,value] of list.entries())
-    
-    {
-        console.log(key + ": " + value);
-
-}
-}
-)
+  for (const [key, value] of list.entries()) {
+    console.log(key + ": " + value);
+  }
+});

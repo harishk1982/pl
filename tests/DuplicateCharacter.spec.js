@@ -1,24 +1,19 @@
 
+const { test } = require('@playwright/test');
 
-const { test, expect } = require('@playwright/test');
+function findDuplicateCharacters(str) {
+  const frequency = new Map();
+  for (const character of str) {
+    frequency.set(character, (frequency.get(character) || 0) + 1);
+  }
 
-function Duplicate(str){
-const freq=new Map();
-for(const num of str){
-freq.set(num,(freq.get(num) || 0)+1);
+  for (const [character, count] of frequency.entries()) {
+    if (count > 1) {
+      console.log("number is duplicate: " + character);
+    }
+  }
 }
-
-for(const [num, chk] of freq.entries())
-    {
-let count=0;
-if(chk>1)
-{
-    console.log("number is duplicate: " +num);
-    count++;
-}
-       }
-}   
 
 test('check duplicate characters', async () => {
-  Duplicate("hello");
+  findDuplicateCharacters("hello");
 });
